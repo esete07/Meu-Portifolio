@@ -178,6 +178,8 @@ h2.rv.in::after{transform:scaleX(1);transition:transform .9s cubic-bezier(.2,.7,
 .certs .tags{margin-top:12px}
 .certs dd{font-size:16px}
 @media (max-width:560px){.certs{grid-template-columns:1fr}}
+.feat.rev .shot{order:2}
+@media (max-width:760px){.feat.rev .shot{order:0}}
 </style>
 </head>
 <body>
@@ -219,6 +221,8 @@ var LINKS={github:"https://github.com/esete07",linkedin:"https://www.linkedin.co
 var LIGA="https://liga-da-baia.euyunasette7.workers.dev/";
 var CV={pt:"assets/CV-EugenioSete-PT.pdf",en:"assets/CV-EugenioSete-EN.pdf"};
 var SHOT="assets/liga-da-baia-jogos.jpg";
+var SHOT2="assets/bola-no-cesto.jpg";
+var BOLA="https://esete07.github.io/Bola-No-Cesto/index.html";
 var MAIL="setedemarioeugenio@gmail.com";
 
 var T={
@@ -237,6 +241,7 @@ skills:[
 ["Bases de dados","Modelar, administrar e pôr a funcionar.",["MariaDB","MySQL","SQL Server","Supabase","InnoDB","Transações e concorrência"]],
 ["Prompt Engineering","Escrevo prompts e uso IA no desenvolvimento.",["Engenharia de prompts","LLM","Claude Code","Cisco: Prompt Like an Engineer"]],
 ["Redes e Linux","Montar e proteger servidores.",["Ubuntu Server","DHCP","DNS","Apache","IPTables","Cisco Packet Tracer"]],["Interpessoais","O que levo para uma equipa.",["Aprendizagem contínua","Resolução de problemas","Trabalho em equipa","Documentação técnica"]]],
+bola:{s:"O meu primeiro site",d:"Site que fiz por paixão ao basquetebol, com jogos, classificação, notícias, estatísticas e transferências. Cada jogo aparece num cartão com as equipas, a data, a hora e o canal de TV."},
 liga:{s:"Projeto real",d:"O site e o sistema que construí para a liga de futebol Liga da Baía: notícias, resultados, calendário de jogos, transferências, classificação e estatísticas de jogadores. Os administradores atualizam os jogos ao vivo.",pan:"Notícias · Resultados · Classificação"},
 chat:{s:"Projeto académico",n:"Chat TCP/IP em Java",d:"Sistema cliente-servidor com sockets e uma thread por ligação. Tem interface Swing, login, cifra AES-128, mensagens para todos e registo em ficheiro.",strip:"ServerSocket → uma thread por cliente"},
 infra:{s:"Projeto de Redes",n:"Infraestrutura Ubuntu Server",d:"Rede virtual em várias VMs com DHCP, DNS (Bind9), Apache, e-mail, FTP, SSH e uma firewall IPTables com NAT e QoS."}},
@@ -255,6 +260,7 @@ skills:[
 ["Databases","Modelling, administering and getting them running.",["MariaDB","MySQL","SQL Server","Supabase","InnoDB","Transactions and concurrency"]],
 ["Prompt Engineering","I write prompts and use AI in development.",["Prompt design","LLM","Claude Code","Cisco: Prompt Like an Engineer"]],
 ["Networking and Linux","Setting up and securing servers.",["Ubuntu Server","DHCP","DNS","Apache","IPTables","Cisco Packet Tracer"]],["Interpersonal","What I bring to a team.",["Continuous learning","Problem solving","Teamwork","Technical documentation"]]],
+bola:{s:"My first website",d:"A site I made out of my love for basketball, with games, standings, news, stats and transfers. Each game shows up as a card with the teams, date, time and TV channel."},
 liga:{s:"Real project",d:"The website and system I built for the Liga da Baía football league: news, results, fixtures, transfers, standings and player stats. Admins update matches live.",pan:"News · Results · Standings"},
 chat:{s:"Academic project",n:"Java TCP/IP Chat",d:"Client-server system with sockets and a thread per connection. It has a Swing GUI, login, AES-128 encryption, broadcast messages and file logging.",strip:"ServerSocket → one thread per client"},
 infra:{s:"Networking project",n:"Ubuntu Server Infrastructure",d:"Virtual network across several VMs with DHCP, DNS (Bind9), Apache, email, FTP, SSH and an IPTables firewall with NAT and QoS."}}
@@ -282,9 +288,10 @@ function render(){
     return i%2===0?'<div class="tl-item"><div class="cell l">'+txt+ib+cn+'</div><div></div></div>':'<div class="tl-item"><div></div><div class="cell r">'+cn+ib+txt+'</div></div>'}).join("")+'<span class="dot b"></span>';
   var E=d.edu;
   document.getElementById("certs").innerHTML='<div><dt>'+esc(E.deg.s+" · "+E.deg.o)+'</dt><dd>'+esc(E.deg.t)+'</dd>'+tags(E.deg.tags)+'</div>'+E.certs.map(function(c){return '<div><dt>'+esc(c[0])+'</dt><dd>'+esc(c[1])+'</dd></div>'}).join("");
-  var L=d.liga,C=d.chat,I=d.infra;
+  var L=d.liga,C=d.chat,I=d.infra,B=d.bola;
   document.getElementById("projects-in").innerHTML=
    '<article class="feat"><a class="shot" href="'+LIGA+'" target="_blank" rel="noopener" aria-label="Liga da Baía"><div class="bw"><i></i><i></i><i></i><span>liga-da-baia.euyunasette7.workers.dev</span></div><img src="'+SHOT+'" alt="Liga da Baía" loading="lazy"></a><div class="fbody"><div class="st">'+esc(L.s)+'</div><h3>Liga da Baía</h3><p>'+esc(L.d)+'</p>'+tags(["Supabase","PostgreSQL","JavaScript","Cloudflare","Claude Code"])+'<a class="btn p" href="'+LIGA+'" target="_blank" rel="noopener">'+esc(d.visit)+' →</a></div></article>'+
+   '<article class="feat rev"><a class="shot" href="'+BOLA+'" target="_blank" rel="noopener" aria-label="Bola No Cesto"><div class="bw"><i></i><i></i><i></i><span>esete07.github.io/Bola-No-Cesto</span></div><img src="'+SHOT2+'" alt="Bola No Cesto" loading="lazy"></a><div class="fbody"><div class="st">'+esc(B.s)+'</div><h3>Bola No Cesto</h3><p>'+esc(B.d)+'</p>'+tags(["HTML","CSS","GitHub Pages"])+'<a class="btn p" href="'+BOLA+'" target="_blank" rel="noopener">'+esc(d.visit)+' →</a></div></article>'+
    '<div class="pair">'+[[C,["Java","Sockets","Swing","AES"]],[I,["Linux","VirtualBox","Bind9","IPTables"]]].map(function(x){var p=x[0];
      return '<article class="mini">'+(p.strip?'<div class="strip">'+esc(p.strip)+'</div>':'')+'<div class="mbody"><div class="st">'+esc(p.s)+'</div><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p>'+tags(x[1])+'</div></article>'}).join("")+'</div>';
   reveal();
